@@ -29,7 +29,6 @@ import { getDek, getDekGeneration } from './util/passcode';
 import { initAutolock } from './util/passcode/autolock';
 import { subscribeToPasscodeChannel } from './util/passcode/channel';
 import { initPasscodeNavigation } from './util/passcode/navigation';
-import { checkAndAssignPermanentWebVersion } from './util/permanentWebVersion';
 import { onBeforeUnload } from './util/schedulers';
 import initTauriApi from './util/tauri/initTauriApi';
 import setupTauriListeners from './util/tauri/setupTauriListeners';
@@ -60,7 +59,6 @@ async function init() {
 
   if (!(window as any).isCompatTestPassed) return;
 
-  checkAndAssignPermanentWebVersion();
   listenOtherClients();
 
   subscribeToMultitabBroadcastChannel();

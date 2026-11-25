@@ -1,5 +1,4 @@
 import type {
-  ApiAiComposeTone,
   ApiAttachBot,
   ApiAttachment,
   ApiAudio,
@@ -20,7 +19,6 @@ import type {
   ApiFormattedText,
   ApiGeoPoint,
   ApiGlobalMessageSearchType,
-  ApiInputAiComposeTone,
   ApiInputEphemeralReplyInfo,
   ApiInputInvoice,
   ApiInputInvoiceStarGift,
@@ -139,7 +137,7 @@ import type { WebApp, WebAppMediaKind, WebAppOutboundEvent } from '../../types/w
 import type { RegularLangFnParameters } from '../../util/localization';
 import type { DownloadableMedia } from '../helpers';
 import type { SharedState } from './sharedState';
-import type { AiEditorContent, ReactionDeletionContext, TabState } from './tabState';
+import type { ReactionDeletionContext, TabState } from './tabState';
 
 export type WithTabId = { tabId?: number };
 
@@ -3005,76 +3003,6 @@ export interface ActionPayloads {
     gift?: ApiStarGift;
   } & WithTabId) | undefined;
   closePremiumModal: WithTabId | undefined;
-
-  openAiMessageEditorModal: {
-    chatId: string;
-    threadId: ThreadId;
-    content: AiEditorContent;
-    initialTab?: 'translate' | 'style' | 'fix';
-    isFromAttachment?: boolean;
-    isEditing?: boolean;
-  } & WithTabId;
-  closeAiMessageEditorModal: WithTabId | undefined;
-  setAiMessageEditorTab: {
-    tab: 'translate' | 'style' | 'fix';
-  } & WithTabId;
-  setAiMessageEditorTranslateOptions: {
-    selectedLanguage?: string;
-    selectedTone?: ApiInputAiComposeTone;
-    shouldEmojify?: boolean;
-    clearResult?: boolean;
-  } & WithTabId;
-  setAiMessageEditorStyleOptions: {
-    selectedTone?: ApiInputAiComposeTone;
-    customPrompt?: string;
-    shouldEmojify?: boolean;
-    clearResult?: boolean;
-  } & WithTabId;
-  composeWithAiMessageEditor: {
-    shouldProofread?: boolean;
-    isEmojify?: boolean;
-    translateToLang?: string;
-    tone?: ApiInputAiComposeTone;
-  } & WithTabId;
-  applyAiMessageEditorResult: WithTabId | undefined;
-  sendAiMessageEditorResult: ({
-    isSilent?: boolean;
-    scheduledAt?: number;
-    scheduleRepeatPeriod?: number;
-  } & WithTabId) | undefined;
-  clearAiMessageEditorPendingResult: WithTabId | undefined;
-  openAiToneEditorModal: {
-    toneToEdit?: ApiAiComposeTone;
-  } & WithTabId | undefined;
-  closeAiToneEditorModal: WithTabId | undefined;
-  createAiTone: {
-    title: string;
-    emojiId: string;
-    prompt: string;
-    shouldDisplayAuthor?: boolean;
-  } & WithTabId;
-  updateAiTone: {
-    tone: ApiInputAiComposeTone;
-    title?: string;
-    emojiId?: string;
-    prompt?: string;
-    shouldDisplayAuthor?: boolean;
-  } & WithTabId;
-  deleteAiTone: {
-    tone: ApiInputAiComposeTone;
-  } & WithTabId;
-  openAiTonePreview: {
-    slug: string;
-  } & WithTabId;
-  closeAiTonePreview: WithTabId | undefined;
-  saveAiTone: {
-    tone: ApiInputAiComposeTone;
-    unsave?: boolean;
-  } & WithTabId;
-  loadAiTonePreviewExample: {
-    tone: ApiInputAiComposeTone;
-    num: number;
-  } & WithTabId;
 
   openGiveawayModal: ({
     chatId: string;

@@ -79,7 +79,7 @@ export function updateCurrentMessageList<T extends GlobalState>(
   ...[tabId = getCurrentTabId()]: TabArgs<T>
 ): T {
   const {
-    messageLists, globalThemePreviewChatId, aiMessageEditorModal, aiMessageEditorPendingResult,
+    messageLists, globalThemePreviewChatId,
   } = selectTabState(global, tabId);
   let newMessageLists: MessageList[];
   if (shouldReplaceHistory || IS_TEST) {
@@ -104,17 +104,10 @@ export function updateCurrentMessageList<T extends GlobalState>(
   } else {
     newMessageLists = messageLists.slice(0, -1);
   }
-
-  const previousList = messageLists[messageLists.length - 1];
   const nextList = newMessageLists[newMessageLists.length - 1];
-  const hasChanged = previousList?.chatId !== nextList?.chatId || previousList?.threadId !== nextList?.threadId
-    || previousList?.type !== nextList?.type;
-
   return updateTabState(global, {
     messageLists: newMessageLists,
     globalThemePreviewChatId: nextList?.chatId === globalThemePreviewChatId ? globalThemePreviewChatId : undefined,
-    aiMessageEditorModal: hasChanged ? undefined : aiMessageEditorModal,
-    aiMessageEditorPendingResult: hasChanged ? undefined : aiMessageEditorPendingResult,
   }, tabId);
 }
 

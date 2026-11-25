@@ -3458,8 +3458,6 @@ function moveReplyToNewDraft<T extends GlobalState>(
 addActionHandler('openChatOrTopicWithReplyInDraft', (global, actions, payload): ActionReturnType => {
   const { chatId: toChatId, topicId, tabId = getCurrentTabId() } = payload;
 
-  console.log('DRAFT', 'openChatOrTopicWithReplyInDraft');
-
   global = getGlobal();
 
   const tabState = selectTabState(global, tabId);

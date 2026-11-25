@@ -240,10 +240,7 @@ export const processDeepLink = (url: string, linkContext?: LinkContext): boolean
       break;
     }
     case 'addstyle': {
-      const { set } = params;
-      if (!set) return false;
-      actions.openAiTonePreview({ slug: set });
-      break;
+      break; // edit
     }
     case 'share':
     case 'msg':

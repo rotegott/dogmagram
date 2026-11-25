@@ -12,10 +12,8 @@ import useShowTransition from '../../hooks/useShowTransition';
 import VerificationMonetizationModal from '../common/VerificationMonetizationModal.async';
 import BrowserCloseConfirmationModal from '../main/BrowserCloseConfirmationModal.async';
 import SafeLinkModal from '../main/SafeLinkModal.async';
-import AiMessageEditorModal from '../middle/composer/AiMessageEditorModal/AiMessageEditorModal.async';
 import AboutAdsModal from './aboutAds/AboutAdsModal.async';
 import AgeVerificationModal from './ageVerification/AgeVerificationModal.async';
-import AiTonePreviewModal from './aiTonePreview/AiTonePreviewModal.async';
 import AttachBotInstallModal from './attachBotInstall/AttachBotInstallModal.async';
 import AudioPlaylistModal from './audioPlaylist/AudioPlaylistModal.async';
 import AutoDeleteTimerModal from './autoDeleteTimer/AutoDeleteTimerModal.async';
@@ -95,7 +93,6 @@ import UrlAuthModal from './urlAuth/UrlAuthModal.async';
 
 // `Pick` used only to provide tab completion
 type ModalKey = keyof Pick<TabState,
-  'aiMessageEditorModal' |
   'giftCodeModal' |
   'boostModal' |
   'chatlistModal' |
@@ -174,7 +171,6 @@ type ModalKey = keyof Pick<TabState,
   'isCocoonModalOpen' |
   'editRankModal' |
   'rankModal' |
-  'aiTonePreviewModal' |
   'languageModal' |
   'autoDeleteTimerModal' |
   'botCreationModal' |
@@ -239,7 +235,6 @@ const WrappedModalBoundary = <T,>({
 };
 
 const LEGACY_MODALS: LegacyModalRegistry = {
-  aiMessageEditorModal: AiMessageEditorModal,
   giftCodeModal: GiftCodeModal,
   boostModal: BoostModal,
   chatlistModal: ChatlistModal,
@@ -312,7 +307,6 @@ const LEGACY_MODALS: LegacyModalRegistry = {
   isCocoonModalOpen: CocoonModal,
   editRankModal: EditRankModal,
   rankModal: RankModal,
-  aiTonePreviewModal: AiTonePreviewModal,
   languageModal: LanguageModal,
 };
 const WRAPPED_MODALS: WrappedModalRegistry = {

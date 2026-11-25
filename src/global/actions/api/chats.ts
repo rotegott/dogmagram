@@ -1853,8 +1853,7 @@ addActionHandler('openTelegramLink', async (global, actions, payload): Promise<v
   }
 
   if (part1 === 'addstyle') {
-    if (!part2) return;
-    actions.openAiTonePreview({ slug: part2, tabId });
+    // edit
     return;
   }
 

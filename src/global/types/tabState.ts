@@ -1,6 +1,4 @@
 import type {
-  ApiAiComposeTone,
-  ApiAiComposeToneExample,
   ApiAttachBot,
   ApiAudio,
   ApiBirthday,
@@ -19,7 +17,6 @@ import type {
   ApiGeoPoint,
   ApiGlobalMessageSearchType,
   ApiGroupStatistics,
-  ApiInputAiComposeTone,
   ApiInputInvoice,
   ApiInputRichMessage,
   ApiLanguage,
@@ -789,42 +786,6 @@ export type TabState = {
     gift?: ApiStarGift;
   };
 
-  aiMessageEditorModal?: {
-    chatId: string;
-    threadId: ThreadId;
-    content: AiEditorContent;
-    activeTab: 'translate' | 'style' | 'fix';
-    isFromAttachment?: boolean;
-    isEditing?: boolean;
-    translateTab?: AiEditorTabBase & {
-      selectedLanguage?: string;
-      selectedTone?: ApiInputAiComposeTone;
-      shouldEmojify?: boolean;
-      cache?: Record<string, AiEditorResult>;
-    };
-    styleTab?: AiEditorTabBase & {
-      selectedTone?: ApiInputAiComposeTone;
-      customPrompt?: string;
-      shouldEmojify?: boolean;
-      cache?: Record<string, AiEditorResult>;
-    };
-    fixTab?: AiEditorTabBase & {
-      cache?: AiEditorResult;
-    };
-  };
-
-  aiToneEditorModal?: {
-    toneToEdit?: ApiAiComposeTone;
-  };
-
-  aiTonePreviewModal?: {
-    slug: string;
-    tone?: ApiAiComposeTone;
-    example?: ApiAiComposeToneExample;
-    isAlreadyAdded?: boolean;
-    hasExampleError?: boolean;
-  };
-
   languageModal?: {
     requestId: number;
     langCode: string;
@@ -832,17 +793,6 @@ export type TabState = {
     isLoading?: boolean;
     isApplying?: boolean;
     error?: 'unsupported' | 'failed';
-  };
-
-  aiMessageEditorPendingResult?: {
-    content: AiEditorContent;
-    chatId: string;
-    threadId: ThreadId;
-    shouldSend?: boolean;
-    shouldSendWithAttachments?: boolean;
-    isSilent?: boolean;
-    scheduledAt?: number;
-    scheduleRepeatPeriod?: number;
   };
 
   giveawayModal?: {

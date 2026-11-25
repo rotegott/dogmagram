@@ -3413,65 +3413,6 @@ export async function fetchAiComposeTones({
   };
 }
 
-export async function createAiTone({
-  title,
-  emojiId,
-  prompt,
-  shouldDisplayAuthor,
-}: {
-  title: string;
-  emojiId: string;
-  prompt: string;
-  shouldDisplayAuthor?: boolean;
-}) {
-  const result = await invokeRequest(new GramJs.aicompose.CreateTone({
-    title,
-    prompt,
-    emojiId: BigInt(emojiId),
-    displayAuthor: shouldDisplayAuthor || undefined,
-  }));
-
-  if (!result) return undefined;
-
-  return buildApiAiComposeTone(result);
-}
-
-export async function deleteAiTone({
-  tone,
-}: {
-  tone: ApiInputAiComposeTone;
-}) {
-  return invokeRequest(new GramJs.aicompose.DeleteTone({
-    tone: buildInputAiComposeTone(tone),
-  }));
-}
-
-export async function updateAiTone({
-  tone,
-  title,
-  emojiId,
-  prompt,
-  shouldDisplayAuthor,
-}: {
-  tone: ApiInputAiComposeTone;
-  title?: string;
-  emojiId?: string;
-  prompt?: string;
-  shouldDisplayAuthor?: boolean;
-}) {
-  const result = await invokeRequest(new GramJs.aicompose.UpdateTone({
-    tone: buildInputAiComposeTone(tone),
-    title,
-    prompt,
-    emojiId: emojiId ? BigInt(emojiId) : undefined,
-    displayAuthor: shouldDisplayAuthor,
-  }));
-
-  if (!result) return undefined;
-
-  return buildApiAiComposeTone(result);
-}
-
 export async function fetchAiTone({
   tone,
 }: {
@@ -3505,19 +3446,6 @@ export async function fetchAiToneExample({
   if (!result) return undefined;
 
   return buildApiAiComposeToneExample(result);
-}
-
-export async function saveAiTone({
-  tone,
-  unsave,
-}: {
-  tone: ApiInputAiComposeTone;
-  unsave?: boolean;
-}) {
-  return invokeRequest(new GramJs.aicompose.SaveTone({
-    tone: buildInputAiComposeTone(tone),
-    unsave: Boolean(unsave),
-  }));
 }
 
 export function reportMusicListen({ audio, listenedDuration, isPageUnload }: {
