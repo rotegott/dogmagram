@@ -409,17 +409,13 @@ function updateFolders(
 
   if (areFoldersChanged) {
     const newFoldersById = global.chatFolders.byId;
-
     Object.values(newFoldersById).forEach((folder) => {
       if (folder === prevGlobal.foldersById[folder.id]) {
         return;
       }
-
       prepared.folderSummariesById[folder.id] = buildFolderSummary(folder);
-
       changedFolders.push(folder.id);
     });
-
     prevGlobal.foldersById = newFoldersById;
   }
 

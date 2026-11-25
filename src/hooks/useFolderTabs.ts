@@ -85,11 +85,12 @@ const useFolderTabs = (params: Params) => {
   const displayedFolders = useMemo(() => {
     return orderedFolderIds
       ? orderedFolderIds.map((id) => {
-        if (id === ALL_FOLDER_ID) {
-          return allChatsFolder;
+        switch (id) {
+          case ALL_FOLDER_ID:
+            return allChatsFolder;
+          default:
+            return chatFoldersById[id];
         }
-
-        return chatFoldersById[id] || {};
       }).filter(Boolean)
       : undefined;
   }, [chatFoldersById, allChatsFolder, orderedFolderIds]);
@@ -111,9 +112,9 @@ const useFolderTabs = (params: Params) => {
     }
 
     return displayedFolders.map((folder, i) => {
-      const { id, title } = folder;
+      const { id, title, hardcoded } = folder;
       const isBlocked = id !== ALL_FOLDER_ID && i > maxFolders - 1;
-      const canShareFolder = selectCanShareFolder(getGlobal(), id);
+      const canShareFolder = selectCanShareFolder(getGlobal(), id) && !hardcoded;
       const contextActions: MenuItemContextAction[] = [];
 
       if (!isReadOnly) {
@@ -163,13 +164,15 @@ const useFolderTabs = (params: Params) => {
             });
           }
         } else {
-          contextActions.push({
-            title: lang('EditFolder'),
-            icon: 'edit',
-            handler: () => {
-              openEditChatFolder({ folderId: id });
-            },
-          });
+          if (!hardcoded) {
+            contextActions.push({
+              title: lang('EditFolder'),
+              icon: 'edit',
+              handler: () => {
+                openEditChatFolder({ folderId: id });
+              },
+            });
+          }
 
           if (folderUnreadChatsCountersById[id]?.length) {
             contextActions.push({
@@ -179,14 +182,16 @@ const useFolderTabs = (params: Params) => {
             });
           }
 
-          contextActions.push({
-            title: lang('FilterMenuDelete'),
-            icon: 'delete',
-            destructive: true,
-            handler: () => {
-              openDeleteChatFolderModal({ folderId: id });
-            },
-          });
+          if (!hardcoded) {
+            contextActions.push({
+              title: lang('FilterMenuDelete'),
+              icon: 'delete',
+              destructive: true,
+              handler: () => {
+                openDeleteChatFolderModal({ folderId: id });
+              },
+            });
+          }
         }
 
         if (!isMobile) {

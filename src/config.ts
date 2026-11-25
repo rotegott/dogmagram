@@ -408,6 +408,12 @@ export const LOCAL_MESSAGES_LIMIT = 1e6; // 1M
 export const CHANNEL_ID_BASE = 10n ** 12n;
 export const DEFAULT_GIF_SEARCH_BOT_USERNAME = 'gif';
 export const ALL_FOLDER_ID = 0;
+
+export const HC_PRIVATE_FOLDER_ID = -9999;
+export const HC_CHANNELS_FOLDER_ID = -9998;
+export const HC_CHATS_FOLDER_ID = -9997;
+export const HC_HARDCODED_IDS = [HC_PRIVATE_FOLDER_ID, HC_CHANNELS_FOLDER_ID, HC_CHATS_FOLDER_ID];
+
 export const ARCHIVED_FOLDER_ID = 1;
 export const SAVED_FOLDER_ID = -1;
 export const FOLDER_TITLE_MAX_LENGTH = 12;

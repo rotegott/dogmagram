@@ -284,6 +284,7 @@ export interface ApiChatFolder {
   excludedChatIds: string[];
   isChatList?: true;
   hasMyInvites?: true;
+  hardcoded?: true;
 }
 
 export interface ApiChatlistInviteNew {

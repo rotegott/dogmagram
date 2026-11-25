@@ -7,7 +7,7 @@ import type { ApiChatFolder } from '../../../../api/types';
 import type { FoldersPosition } from '../../../../types';
 
 import {
-  ALL_FOLDER_ID, FOLDERS_POSITION_LEFT, FOLDERS_POSITION_TOP, STICKER_SIZE_FOLDER_SETTINGS,
+  ALL_FOLDER_ID, FOLDERS_POSITION_LEFT, FOLDERS_POSITION_TOP, HC_HARDCODED_IDS, STICKER_SIZE_FOLDER_SETTINGS,
 } from '../../../../config';
 import { getFolderDescriptionText } from '../../../../global/helpers';
 import { selectIsCurrentUserPremium } from '../../../../global/selectors';
@@ -158,6 +158,8 @@ const SettingsFoldersMain = ({
         };
       }
 
+      if (folder.hardcoded) return undefined;
+
       return {
         id: folder.id,
         title: folder.title,
@@ -166,7 +168,7 @@ const SettingsFoldersMain = ({
         color: folder.color,
         noTitleAnimations: folder.noTitleAnimations,
       };
-    });
+    }).filter((s) => Boolean(s));
   }, [folderIds, foldersById, lang, chatsCountByFolderId]);
 
   const handleCreateFolderFromRecommended = useCallback((folder: ApiChatFolder) => {
@@ -458,7 +460,7 @@ export default memo(withGlobal<OwnProps>(
     } = global.chatFolders;
 
     return {
-      folderIds,
+      folderIds: folderIds?.filter((s) => !HC_HARDCODED_IDS.includes(s)),
       foldersById,
       isPremium: selectIsCurrentUserPremium(global),
       recommendedChatFolders,

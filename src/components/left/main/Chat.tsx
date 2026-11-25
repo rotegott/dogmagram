@@ -18,7 +18,11 @@ import type { ChatAnimationTypes } from './hooks';
 import { MAIN_THREAD_ID } from '../../../api/types';
 import { StoryViewerOrigin, type TopicsInfo } from '../../../types';
 
-import { ALL_FOLDER_ID, UNMUTE_TIMESTAMP } from '../../../config';
+import {
+  ALL_FOLDER_ID,
+  HC_HARDCODED_IDS,
+  UNMUTE_TIMESTAMP,
+} from '../../../config';
 import {
   getPeerColorKey,
   groupStatefulContent,
@@ -232,17 +236,16 @@ const Chat = ({
 
   const tagFolderIds = useMemo(() => {
     const chatFolderIdsSet = new Set(chatFolderIds);
-
     return orderedFolderIds?.filter((id) => {
       if (!chatFolderIdsSet.has(id)) return undefined;
 
       const isActive = id === folderId;
       const isAll = id === ALL_FOLDER_ID;
-
+      const isHardcoded = HC_HARDCODED_IDS.includes(id);
       const folder = chatFoldersById?.[id];
       const hasColor = folder?.color !== undefined && folder.color !== -1;
 
-      return !isActive && !isAll && hasColor;
+      return !isActive && !isAll && !isHardcoded && hasColor;
     });
   }, [orderedFolderIds, folderId, chatFoldersById, chatFolderIds]);
 

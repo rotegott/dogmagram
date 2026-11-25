@@ -60,6 +60,7 @@ import {
   isChatSuperGroup,
   isUserBot,
 } from '../../helpers';
+import { hardcodeChatFolders, hardcodeChatFoldersOrder } from '../../helpers/hardcodeChatFolders';
 import { getRequestInputSavedStarGift } from '../../helpers/payments';
 import {
   addActionHandler, getActions, getGlobal, setGlobal,
@@ -1327,10 +1328,15 @@ addActionHandler('toggleSavedDialogPinned', (global, actions, payload): ActionRe
 
 addActionHandler('loadChatFolders', async (global): Promise<void> => {
   const chatFolders = await callApi('fetchChatFolders');
-
   if (chatFolders) {
     global = getGlobal();
-
+    const orderedIds = hardcodeChatFoldersOrder(global);
+    const byId = hardcodeChatFolders(global);
+    chatFolders.orderedIds = [...orderedIds, ...chatFolders.orderedIds.filter((s) => Boolean(s))];
+    chatFolders.byId = {
+      ...chatFolders.byId,
+      ...byId,
+    };
     global = {
       ...global,
       chatFolders: {
@@ -1499,15 +1505,16 @@ addActionHandler('addChatFolder', async (global, actions, payload): Promise<void
 
 addActionHandler('sortChatFolders', async (global, actions, payload): Promise<void> => {
   const { folderIds } = payload;
-
   const result = await callApi('sortChatFolders', folderIds);
   if (result) {
     global = getGlobal();
+    const hardcoded = hardcodeChatFoldersOrder(global);
+    const orderedIds = [...hardcoded, ...folderIds.filter((s) => Boolean(s))];
     global = {
       ...global,
       chatFolders: {
         ...global.chatFolders,
-        orderedIds: folderIds,
+        orderedIds,
       },
     };
     setGlobal(global);

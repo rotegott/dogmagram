@@ -46,7 +46,7 @@ export default function buildWebManifestPlugin({ id, isProductionApp }: Options)
 }
 
 function buildManifest(id: string | undefined, isProductionApp: boolean, icons: object[]) {
-  const name = isProductionApp ? 'Telegram Web' : 'Telegram Web Beta';
+  const name = isProductionApp ? 'Dogmagram' : 'Dogmagram Beta';
 
   return JSON.stringify({
     id,
@@ -68,7 +68,7 @@ function buildManifest(id: string | undefined, isProductionApp: boolean, icons: 
     },
     theme_color: '#ffffff',
     background_color: '#ffffff',
-    display: 'standalone',
+    display: 'fullscreen',
   }, undefined, 2);
 }
 
