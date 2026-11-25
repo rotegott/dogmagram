@@ -46,7 +46,6 @@ import { IS_IOS, IS_TOUCH_ENV } from '../../../util/browser/windowEnvironment';
 import buildClassName from '../../../util/buildClassName';
 import * as mediaLoader from '../../../util/mediaLoader';
 import { clearMediaSession } from '../../../util/mediaSession';
-import { getOrderButtonIcon, ORDER_BUTTON_ICONS } from '../../common/helpers/playbackOrder';
 import renderText from '../../common/helpers/renderText';
 
 import useAppLayout from '../../../hooks/useAppLayout';
@@ -54,7 +53,6 @@ import useAudioPlayback from '../../../hooks/useAudioPlayback';
 import useClickable from '../../../hooks/useClickable';
 import useContextMenuHandlers from '../../../hooks/useContextMenuHandlers';
 import useEffectWithPrevDeps from '../../../hooks/useEffectWithPrevDeps';
-import useFlag from '../../../hooks/useFlag';
 import useFrozenProps from '../../../hooks/useFrozenProps';
 import useLang from '../../../hooks/useLang';
 import useLastCallback from '../../../hooks/useLastCallback';
@@ -68,11 +66,8 @@ import PlayPauseIcon from '../../common/PlayPauseIcon';
 import Button from '../../ui/Button';
 import DropdownMenu from '../../ui/DropdownMenu';
 import MenuItem from '../../ui/MenuItem';
-import MenuSeparator from '../../ui/MenuSeparator';
 import RangeSlider from '../../ui/RangeSlider';
 import RippleEffect from '../../ui/RippleEffect';
-import ShowTransition from '../../ui/ShowTransition';
-import Transition from '../../ui/Transition';
 import PlayerSeekLine from './PlayerSeekLine';
 import PlayerTime from './PlayerTime';
 
@@ -129,7 +124,7 @@ const PLAYBACK_RATES: Record<number, number> = {
 };
 const PLAYBACK_RATE_VALUES = Object.keys(PLAYBACK_RATES).sort().map(Number);
 
-const PLAY_PAUSE_ICON_SIZE = 32;
+const PLAY_PAUSE_ICON_SIZE = 28;
 const REGULAR_PLAYBACK_RATE = 1;
 const DEFAULT_FAST_PLAYBACK_RATE = 2;
 
@@ -176,14 +171,10 @@ const AudioPlayer = ({
     setAudioPlayerPlaybackRate,
     setAudioPlayerMuted,
     loadSavedMusicIds,
-    toggleMusicInProfile,
     openBrowserTab,
-    focusMessage,
     closeAudioPlayer,
     playNextTrack,
     playPreviousTrack,
-    setAudioPlayerRepeatMode,
-    setAudioPlayerOrderMode,
     openAudioPlaylistModal,
     searchChatMediaMessages,
     settlePendingPlaylistStep,
@@ -197,10 +188,8 @@ const AudioPlayer = ({
   const {
     message: renderingMessage,
     media: renderingMedia,
-    item: renderingItem,
     sender: renderingSender,
     chat: renderingChat,
-    isMessageProtected: isRenderingMessageProtected,
   } = useFrozenProps({
     message, media, item, sender, chat, isMessageProtected,
   }, !isOpen);
@@ -209,7 +198,6 @@ const AudioPlayer = ({
   const isLocalMessage = Boolean(message && isMessageLocal(message));
   const isVoice = renderingMedia?.mediaType === 'voice' || renderingMedia?.mediaType === 'video';
   const voiceTitle = lang(renderingMedia?.mediaType === 'video' ? 'AttachVideoMessage' : 'AttachAudio');
-  const isMusicSaved = Boolean(audio && savedMusicById?.[audio.id]);
   const shouldRenderPlaybackButton = isVoice || (audio?.duration || 0) > PLAYBACK_RATE_FOR_AUDIO_MIN_DURATION;
   const senderName = renderingSender ? getPeerTitle(lang, renderingSender) : undefined;
 
@@ -290,10 +278,6 @@ const AudioPlayer = ({
     handleContextMenuClose, handleContextMenuHide,
   } = useContextMenuHandlers(transitionRef, !shouldRender);
 
-  // A plain flag rather than `useContextMenuHandlers`: that hook keeps an anchor position this menu
-  // never uses, and a stale anchor silently blocks every reopen
-  const [isOrderMenuOpen, openOrderMenu, closeOrderMenu] = useFlag();
-
   useEffect(() => {
     if (isOpen && audio && !savedMusicById && !isSavedMusicLoading) {
       loadSavedMusicIds();
@@ -354,12 +338,7 @@ const AudioPlayer = ({
       }
       return;
     }
-
-    const { chatId, id } = renderingMessage;
-    focusMessage({
-      chatId, threadId, messageId: id,
-      messageListType: renderingItem?.type === 'message' && renderingItem.isScheduled ? 'scheduled' : undefined,
-    });
+    handleOpenPlaylist();
   });
 
   const withPlaylistNav = Boolean(playbackSource && playbackSource.type !== 'single');
@@ -368,10 +347,6 @@ const AudioPlayer = ({
 
   const handleClose = useLastCallback(() => {
     closeAudioPlayer();
-  });
-
-  const handleToggleMusicInProfile = useLastCallback(() => {
-    toggleMusicInProfile({ audio: audio! });
   });
 
   const handleVolumeChange = useLastCallback((value: number) => {
@@ -451,54 +426,6 @@ const AudioPlayer = ({
     ensureAudioContext();
     openAudioPlaylistModal();
   });
-
-  const handleShuffleClick = useLastCallback(() => {
-    setAudioPlayerOrderMode({ orderMode: orderMode === 'shuffle' ? 'default' : 'shuffle' });
-  });
-
-  const handleReverseClick = useLastCallback(() => {
-    setAudioPlayerOrderMode({ orderMode: orderMode === 'reverse' ? 'default' : 'reverse' });
-  });
-
-  const handleRepeatListClick = useLastCallback(() => {
-    setAudioPlayerRepeatMode({ repeatMode: repeatMode === 'all' ? 'none' : 'all' });
-  });
-
-  const handleRepeatSongClick = useLastCallback(() => {
-    setAudioPlayerRepeatMode({ repeatMode: repeatMode === 'one' ? 'none' : 'one' });
-  });
-
-  const orderIcon = getOrderButtonIcon(orderMode, repeatMode);
-  const isOrderApplied = orderMode !== 'default' || repeatMode !== 'none';
-
-  const OrderButton = useLastCallback(() => (
-    <div className={styles.orderWrapper}>
-      {/* Keeps the menu open while the pointer travels from the button down to it */}
-      {isOrderMenuOpen && <div className={styles.orderBackdrop} />}
-      <Button
-        round
-        ripple={!isMobile}
-        color="translucent"
-        size="smaller"
-        className={buildClassName(
-          styles.playerButton, styles.modeButton, isOrderApplied && styles.applied, isOrderMenuOpen && styles.onTop,
-        )}
-        ariaLabel={lang('AudioPlaybackOrder')}
-        onClick={IS_TOUCH_ENV ? openOrderMenu : undefined}
-        onMouseEnter={openOrderMenu}
-      >
-        <Transition
-          name="fade"
-          activeKey={ORDER_BUTTON_ICONS.indexOf(orderIcon)}
-          className={styles.orderIcon}
-          slideClassName={styles.orderIconSlide}
-          shouldCleanup
-        >
-          <Icon name={orderIcon} />
-        </Transition>
-      </Button>
-    </div>
-  ));
 
   const timeNode = (
     <PlayerTime className={styles.playerTime} duration={duration} getProgress={getProgressSignal()} />
@@ -622,35 +549,7 @@ const AudioPlayer = ({
         <RippleEffect />
       </div>
 
-      <ShowTransition
-        isOpen={Boolean(audio && renderingItem?.type !== 'instantView'
-          && !isLocalMessage && !isRenderingMessageProtected && savedMusicById)}
-        className={styles.profileMusicButtonWrapper}
-        noCloseTransition
-        shouldAnimateFirstRender
-      >
-        <Button
-          round
-          ripple={!isMobile}
-          color="translucent"
-          size="smaller"
-          className={styles.playerButton}
-          disabled={isSavedMusicLoading}
-          onClick={handleToggleMusicInProfile}
-          ariaLabel={lang(isMusicSaved ? 'AudioRemoveFromProfile' : 'AudioAddToProfile')}
-        >
-          <Icon
-            name="add-music"
-            className={buildClassName(styles.profileMusicStateIcon, isMusicSaved && styles.stateIconHidden)}
-          />
-          <Icon
-            name="remove-music"
-            className={buildClassName(styles.profileMusicStateIcon, !isMusicSaved && styles.stateIconHidden)}
-          />
-        </Button>
-      </ShowTransition>
-
-      {hasPlaybackModes && (
+      {/* {hasPlaybackModes && (
         <Button
           round
           ripple={!isMobile}
@@ -661,7 +560,7 @@ const AudioPlayer = ({
           ariaLabel={lang('AudioOpenPlaylist')}
           iconName="list"
         />
-      )}
+      )} */}
 
       <div className={styles.volumeButtonWrapper}>
         <Button
@@ -699,48 +598,6 @@ const AudioPlayer = ({
           {PLAYBACK_RATE_VALUES.map((rate) => {
             return renderPlaybackRateMenuItem(rate, playbackRate, updatePlaybackRate, isPlaybackRateActive);
           })}
-        </DropdownMenu>
-      )}
-
-      {hasPlaybackModes && (
-        <DropdownMenu
-          forceOpen={isOrderMenuOpen}
-          positionX="right"
-          positionY="top"
-          className={styles.orderMenu}
-          trigger={OrderButton}
-          onClose={closeOrderMenu}
-          onMouseEnterBackdrop={closeOrderMenu}
-        >
-          <MenuItem
-            icon="shuffle"
-            className={orderMode === 'shuffle' ? styles.menuItemSelected : undefined}
-            onClick={handleShuffleClick}
-          >
-            {lang('AudioShuffleList')}
-          </MenuItem>
-          <MenuItem
-            icon="order"
-            className={orderMode === 'reverse' ? styles.menuItemSelected : undefined}
-            onClick={handleReverseClick}
-          >
-            {lang('AudioReverseOrder')}
-          </MenuItem>
-          <MenuSeparator />
-          <MenuItem
-            icon="repeat"
-            className={repeatMode === 'all' ? styles.menuItemSelected : undefined}
-            onClick={handleRepeatListClick}
-          >
-            {lang('AudioRepeatList')}
-          </MenuItem>
-          <MenuItem
-            icon="repeat-one"
-            className={repeatMode === 'one' ? styles.menuItemSelected : undefined}
-            onClick={handleRepeatSongClick}
-          >
-            {lang('AudioRepeatSong')}
-          </MenuItem>
         </DropdownMenu>
       )}
 
