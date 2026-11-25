@@ -12,10 +12,8 @@ import type {
   ApiAttachment,
   ApiAudio,
   ApiChat,
-  ApiComposedMessageWithAI,
   ApiFormattedText,
   ApiGlobalMessageSearchType,
-  ApiInputAiComposeTone,
   ApiInputReplyInfo,
   ApiInputRichMessage,
   ApiInputSuggestedPostInfo,
@@ -29,7 +27,6 @@ import type {
   ApiOnProgress,
   ApiPeer,
   ApiReaction,
-  ApiRichMessage,
   ApiSearchPostsFlood,
   ApiSendMessageAction,
   ApiSticker,
@@ -71,9 +68,6 @@ import {
   buildThreadReadState,
 } from '../apiBuilders/chats';
 import {
-  buildApiAiComposeTone,
-  buildApiAiComposeToneExample,
-  buildApiComposedMessageWithAI,
   buildApiFormattedText,
 } from '../apiBuilders/common';
 import { buildApiTopicWithState } from '../apiBuilders/forums';
@@ -105,7 +99,6 @@ import {
 import { getApiChatIdFromMtpPeer } from '../apiBuilders/peers';
 import { buildApiUser, buildApiUserStatuses } from '../apiBuilders/users';
 import {
-  buildInputAiComposeTone,
   buildInputChannel,
   buildInputDocument,
   buildInputMediaDocument,
@@ -3315,137 +3308,6 @@ export async function fetchPreparedInlineMessage({
 
 export function incrementLocalMessagesCounter() {
   incrementLocalMessageCounter();
-}
-
-export async function composeMessageWithAI({
-  text,
-  shouldProofread,
-  isEmojify,
-  translateToLang,
-  tone,
-}: {
-  text: ApiFormattedText;
-  shouldProofread?: boolean;
-  isEmojify?: boolean;
-  translateToLang?: string;
-  tone?: ApiInputAiComposeTone;
-}): Promise<{ result?: ApiComposedMessageWithAI; error?: 'floodPremium' | 'aiError' | 'generic' }> {
-  try {
-    const result = await invokeRequest(new GramJs.messages.ComposeMessageWithAI({
-      text: buildInputTextWithEntities(text),
-      proofread: shouldProofread || undefined,
-      emojify: isEmojify || undefined,
-      translateToLang,
-      tone: tone ? buildInputAiComposeTone(tone) : undefined,
-    }), { shouldThrow: true });
-
-    if (!result) return { error: 'generic' };
-
-    return { result: buildApiComposedMessageWithAI(result) };
-  } catch (err) {
-    if (err instanceof RPCError) {
-      if (err.errorMessage === 'AICOMPOSE_FLOOD_PREMIUM') {
-        return { error: 'floodPremium' };
-      }
-      if (err.errorMessage === 'AICOMPOSE_ERROR_OCCURED') {
-        return { error: 'aiError' };
-      }
-    }
-    return { error: 'generic' };
-  }
-}
-
-export async function composeRichMessageWithAI({
-  text,
-  shouldProofread,
-  isEmojify,
-  translateToLang,
-  tone,
-}: {
-  text?: ApiInputRichMessage;
-  shouldProofread?: boolean;
-  isEmojify?: boolean;
-  translateToLang?: string;
-  tone?: ApiInputAiComposeTone;
-}): Promise<{ result?: ApiRichMessage; error?: 'floodPremium' | 'aiError' | 'generic' } | undefined> {
-  const inputText = text && buildInputRichMessage(text);
-  if (text && !inputText) return { error: 'generic' };
-
-  try {
-    const result = await invokeRequest(new GramJs.messages.ComposeRichMessageWithAI({
-      text: inputText,
-      proofread: shouldProofread || undefined,
-      emojify: isEmojify || undefined,
-      translateToLang,
-      tone: tone ? buildInputAiComposeTone(tone) : undefined,
-    }), { shouldThrow: true });
-
-    if (!result) return undefined;
-    const richMessage = buildApiRichMessage(result.result);
-    if (!richMessage) return { error: 'generic' };
-
-    return { result: richMessage };
-  } catch (err) {
-    if (err instanceof RPCError) {
-      if (err.errorMessage === 'AICOMPOSE_FLOOD_PREMIUM') return { error: 'floodPremium' };
-      if (err.errorMessage === 'AICOMPOSE_ERROR_OCCURED') return { error: 'aiError' };
-    }
-    return { error: 'generic' };
-  }
-}
-
-export async function fetchAiComposeTones({
-  hash,
-}: {
-  hash?: string;
-}) {
-  const result = await invokeRequest(new GramJs.aicompose.GetTones({
-    hash: hash ? BigInt(hash) : DEFAULT_PRIMITIVES.BIGINT,
-  }));
-
-  if (!result || result instanceof GramJs.aicompose.TonesNotModified) {
-    return undefined;
-  }
-
-  return {
-    tones: result.tones.map(buildApiAiComposeTone),
-    hash: result.hash.toString(),
-  };
-}
-
-export async function fetchAiTone({
-  tone,
-}: {
-  tone: ApiInputAiComposeTone;
-}) {
-  const result = await invokeRequest(new GramJs.aicompose.GetTone({
-    tone: buildInputAiComposeTone(tone),
-  }));
-
-  if (!result || !('tones' in result)) {
-    return undefined;
-  }
-
-  return {
-    tones: result.tones.map(buildApiAiComposeTone),
-  };
-}
-
-export async function fetchAiToneExample({
-  tone,
-  num,
-}: {
-  tone: ApiInputAiComposeTone;
-  num: number;
-}) {
-  const result = await invokeRequest(new GramJs.aicompose.GetToneExample({
-    tone: buildInputAiComposeTone(tone),
-    num,
-  }));
-
-  if (!result) return undefined;
-
-  return buildApiAiComposeToneExample(result);
 }
 
 export function reportMusicListen({ audio, listenedDuration, isPageUnload }: {

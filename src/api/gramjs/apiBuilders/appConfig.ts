@@ -29,7 +29,6 @@ type Limit =
   | 'recommended_channels_limit'
   | 'saved_dialogs_pinned_limit'
   | 'reactions_user_max'
-  | 'aicompose_tone_saved_limit'
   | 'bots_create_limit';
 type LimitKey = `${Limit}_${LimitType}`;
 type LimitsConfig = Record<LimitKey, number>;
@@ -137,9 +136,6 @@ export interface GramJsAppConfig extends LimitsConfig {
   whitelisted_bots?: string[];
   settings_display_passkeys?: boolean;
   passkeys_account_passkeys_max?: number;
-  aicompose_tone_examples_num?: number;
-  aicompose_tone_title_length_max?: number;
-  aicompose_tone_prompt_length_max?: number;
   bot_allowed_suffixes?: string[];
 }
 
@@ -223,7 +219,6 @@ export function buildAppConfig(json: GramJs.TypeJSONValue, hash: number): ApiApp
       savedDialogsPinned: getLimit(appConfig, 'saved_dialogs_pinned_limit', 'savedDialogsPinned'),
       maxReactions: getLimit(appConfig, 'reactions_user_max', 'maxReactions'),
       moreAccounts: DEFAULT_LIMITS.moreAccounts,
-      aiComposeToneSaved: getLimit(appConfig, 'aicompose_tone_saved_limit', 'aiComposeToneSaved'),
       botsCreate: getLimit(appConfig, 'bots_create_limit', 'botsCreate'),
     },
     richMessageLengthLimit: appConfig.rich_message_length_limit ?? DEFAULT_APP_CONFIG.richMessageLengthLimit,
@@ -291,9 +286,6 @@ export function buildAppConfig(json: GramJs.TypeJSONValue, hash: number): ApiApp
     passkeysMaxCount: appConfig.passkeys_account_passkeys_max,
     diceEmojies: appConfig.emojies_send_dice,
     diceEmojiesSuccess: buildDiceEmojiesSuccess(appConfig),
-    aiComposeToneExamplesNum: appConfig.aicompose_tone_examples_num,
-    aiComposeToneTitleLengthMax: appConfig.aicompose_tone_title_length_max,
-    aiComposeTonePromptLengthMax: appConfig.aicompose_tone_prompt_length_max,
     botAllowedSuffixes: appConfig.bot_allowed_suffixes,
   };
 

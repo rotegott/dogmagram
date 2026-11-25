@@ -1,5 +1,4 @@
 import type {
-  ApiAiComposeToneType,
   ApiAppConfig,
   ApiAttachBot,
   ApiAudio,
@@ -102,10 +101,6 @@ export type GlobalState = {
   shareThemeBackdrops?: {
     list: ApiShareThemeBackdrop[];
     hash: number;
-  };
-  aiComposeTones?: {
-    tones: ApiAiComposeToneType[];
-    hash: string;
   };
   isCacheApiSupported?: boolean;
   connectionState?: ApiUpdateConnectionStateType;

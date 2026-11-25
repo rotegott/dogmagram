@@ -3052,7 +3052,6 @@ const Composer = ({
             shouldSuppressFocus={isMobile && isSymbolMenuOpen}
             onRichInputCollapse={collapseRichInput}
             onRichInputExpand={handleOpenRichInput}
-            onOpenAiEditor={undefined}
             onSend={onSend}
             onSuppressedFocus={closeSymbolMenu}
             onMediaEdit={handleRichMediaEdit}

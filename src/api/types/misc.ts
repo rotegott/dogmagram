@@ -427,9 +427,6 @@ export interface ApiAppConfig {
     value: number;
     frameStart: number;
   }>;
-  aiComposeToneExamplesNum?: number;
-  aiComposeToneTitleLengthMax?: number;
-  aiComposeTonePromptLengthMax?: number;
   botAllowedSuffixes?: string[];
 }
 
@@ -558,18 +555,17 @@ export type ApiLimitType =
   | 'savedDialogsPinned'
   | 'maxReactions'
   | 'moreAccounts'
-  | 'aiComposeToneSaved'
   | 'botsCreate';
 
 export type ApiLimitTypeWithModal = Exclude<ApiLimitType, (
   'messageLength' | 'captionLength' | 'aboutLength' | 'stickersFaved' | 'savedGifs' | 'recommendedChannels'
   | 'moreAccounts'
-  | 'maxReactions' | 'aiComposeToneSaved' | 'botsCreate'
+  | 'maxReactions' | 'botsCreate'
 )>;
 
 export type ApiLimitTypeForPromo = Exclude<ApiLimitType,
   'uploadMaxFileparts' | 'messageLength' | 'chatlistInvites' | 'chatlistJoined' | 'savedDialogsPinned'
-  | 'maxReactions' | 'aiComposeToneSaved' | 'botsCreate'
+  | 'maxReactions' | 'botsCreate'
 >;
 
 export type ApiPeerNotifySettings = {

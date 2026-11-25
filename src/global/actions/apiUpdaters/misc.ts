@@ -85,7 +85,7 @@ addActionHandler('apiUpdate', (global, actions, update): ActionReturnType => {
       break;
 
     case 'updateAiComposeTones':
-      actions.loadAiComposeTones();
+      //
       break;
 
     case 'updateNewAuthorization': {

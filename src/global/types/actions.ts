@@ -2942,7 +2942,6 @@ export interface ActionPayloads {
   loadPeerColors: undefined;
   loadTimezones: undefined;
   loadShareThemeBackdrops: undefined;
-  loadAiComposeTones: undefined;
   openLeftColumnContent: {
     contentKey?: LeftColumnContent;
   } & WithTabId;

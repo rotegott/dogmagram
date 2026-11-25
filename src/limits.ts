@@ -34,7 +34,6 @@ export const DEFAULT_LIMITS: Record<ApiLimitType, readonly [number, number]> = {
   savedDialogsPinned: [5, 100],
   maxReactions: [1, 3],
   moreAccounts: [3, MULTIACCOUNT_MAX_SLOTS],
-  aiComposeToneSaved: [5, 20],
   botsCreate: [20, 40],
 };
 
@@ -60,7 +59,6 @@ export const DEFAULT_APP_CONFIG: ApiAppConfig = {
     savedDialogsPinned: DEFAULT_LIMITS.savedDialogsPinned,
     moreAccounts: DEFAULT_LIMITS.moreAccounts,
     maxReactions: DEFAULT_LIMITS.maxReactions,
-    aiComposeToneSaved: DEFAULT_LIMITS.aiComposeToneSaved,
     botsCreate: DEFAULT_LIMITS.botsCreate,
   },
   richMessageLengthLimit: 32768,

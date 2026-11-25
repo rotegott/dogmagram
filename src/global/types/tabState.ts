@@ -18,7 +18,6 @@ import type {
   ApiGlobalMessageSearchType,
   ApiGroupStatistics,
   ApiInputInvoice,
-  ApiInputRichMessage,
   ApiLanguage,
   ApiLimitTypeWithModal,
   ApiMessage,
@@ -125,30 +124,6 @@ export type PollVote = {
 export type ReactionDeletionContext = {
   peerId: string;
   count: number;
-};
-
-export type AiEditorContent = {
-  type: 'text';
-  text: ApiFormattedText;
-} | {
-  type: 'rich';
-  richMessage: ApiInputRichMessage;
-};
-
-export type AiEditorResult = {
-  type: 'text';
-  text: ApiFormattedText;
-  diffText?: ApiFormattedText;
-} | {
-  type: 'rich';
-  richMessage: ApiInputRichMessage;
-};
-
-export type AiEditorTabBase = {
-  isLoading?: boolean;
-  requestId?: number;
-  result?: AiEditorResult;
-  error?: 'floodPremium' | 'aiError' | 'generic';
 };
 
 type ReportOptionsSection = {
