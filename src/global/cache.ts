@@ -580,6 +580,7 @@ function reduceGlobal<T extends GlobalState>(global: T) {
       'timezones',
       'shareThemeBackdrops',
       'availableEffectById',
+      'localSettings',
     ]),
     lastIsChatInfoShown: !getIsMobile() ? global.lastIsChatInfoShown : undefined,
     stickers: reduceStickers(global),

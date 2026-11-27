@@ -5,7 +5,12 @@ import type { MessageListType, ThreadId, ThreadReadState } from '../../types';
 import type { IconName } from '../../types/icons';
 import type { RegularLangKey } from '../../types/language';
 
-import { selectChat, selectCurrentMessageList, selectCurrentMiddleSearch } from '../../global/selectors';
+import {
+  selectChat,
+  selectCurrentMessageList,
+  selectCurrentMiddleSearch,
+  selectLocalSetting,
+} from '../../global/selectors';
 import { selectThreadReadState } from '../../global/selectors/threads';
 import buildClassName from '../../util/buildClassName';
 
@@ -26,6 +31,7 @@ type StateProps = {
   threadId?: ThreadId;
   threadReadState?: ThreadReadState;
   shouldShowCount?: boolean;
+  shouldRenderReactions?: boolean;
 };
 
 type UnreadCountButton = {
@@ -46,6 +52,7 @@ const FloatingActionButtons = ({
   threadId,
   threadReadState,
   shouldShowCount,
+  shouldRenderReactions,
 }: OwnProps & StateProps) => {
   const {
     focusNextPollVote,
@@ -74,7 +81,7 @@ const FloatingActionButtons = ({
   } = (shouldShowCount && threadReadState) || {};
 
   const hasUnreadPollVotes = Boolean(unreadPollVotesCount);
-  const hasUnreadReactions = Boolean(unreadReactionsCount);
+  const hasUnreadReactions = shouldRenderReactions && Boolean(unreadReactionsCount);
   const hasUnreadMentions = Boolean(unreadMentionsCount);
 
   const handleReadAllPollVotes = useLastCallback(() => {
@@ -228,13 +235,14 @@ export default memo(withGlobal<OwnProps>(
         shouldShowCount: undefined,
         threadId: undefined,
         threadReadState: undefined,
+        shouldRenderReactions: undefined,
       };
     }
 
     const { chatId, threadId, type: messageListType } = currentMessageList;
     const chat = selectChat(global, chatId);
     const hasActiveMiddleSearch = Boolean(selectCurrentMiddleSearch(global));
-
+    const shouldRenderReactions = Boolean(selectLocalSetting(global, 'showReactionsNotifications'));
     const shouldShowCount = chat && messageListType === 'thread' && !hasActiveMiddleSearch;
 
     return {
@@ -243,6 +251,7 @@ export default memo(withGlobal<OwnProps>(
       threadId,
       threadReadState: selectThreadReadState(global, chatId, threadId),
       shouldShowCount,
+      shouldRenderReactions,
     };
   },
 )(FloatingActionButtons));

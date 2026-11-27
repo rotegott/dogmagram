@@ -5,7 +5,7 @@ import type { GlobalState } from '../../../global/types';
 import type { Signal } from '../../../util/signals';
 import { type ApiChat, type ApiTopic, MAIN_THREAD_ID } from '../../../api/types';
 
-import { selectTopicsInfo } from '../../../global/selectors';
+import { selectLocalSetting, selectTopicsInfo } from '../../../global/selectors';
 import { selectThreadReadState } from '../../../global/selectors/threads';
 import buildClassName from '../../../util/buildClassName';
 import { buildCollectionByCallback } from '../../../util/iteratees';
@@ -79,6 +79,10 @@ const ChatBadge = ({
     hasUnreadMark,
   } = readState || {};
 
+  const shouldRenderReactions = useSelector((global: GlobalState) => {
+    return Boolean(selectLocalSetting(global, 'showReactionsNotifications'));
+  });
+
   const topicsInfoSelector = useCallback((global: GlobalState) => {
     return selectTopicsInfo(global, chat.id);
   }, [chat.id]);
@@ -123,7 +127,8 @@ const ChatBadge = ({
   const unreadCount = forceUnreadCount ?? (isForum ? topicsWithUnreadIds?.length : stateUnreadCount);
   const unreadMentionsCount = isForum ? topicsWithUnreadMentionsIds?.length : stateUnreadMentionsCount;
   const unreadPollVotesCount = isForum ? topicsWithUnreadPollVotesIds?.length : stateUnreadPollVotesCount;
-  const unreadReactionsCount = isForum ? topicsWithUnreadReactionsIds?.length : stateUnreadReactionsCount;
+  const unreadReactionsCount =
+    shouldRenderReactions ? (isForum ? topicsWithUnreadReactionsIds?.length : stateUnreadReactionsCount) : 0;
 
   const shouldBeUnMuted = useMemo(() => {
     if (!isForum) {

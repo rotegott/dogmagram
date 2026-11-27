@@ -445,6 +445,12 @@ addActionHandler('updateNotificationSettings', async (global, actions, payload):
   setGlobal(global);
 });
 
+addActionHandler('updateLocalSettings', async (global, actions, payload): Promise<void> => {
+  global = getGlobal();
+  global.localSettings = { ...(global.localSettings || {}), ...payload };
+  setGlobal(global);
+});
+
 addActionHandler('updateWebNotificationSettings', async (global, actions, payload): Promise<void> => {
   const oldSettings = global.settings.byKey;
   global = replaceSettings(global, payload);

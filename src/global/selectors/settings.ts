@@ -142,6 +142,13 @@ export function selectGlobalWallpaperBackgrounds<T extends GlobalState>(global: 
   return getGlobalWallpaperBackgroundsMemo(selectSharedSettings(global).themes);
 }
 
+export function selectLocalSetting<T extends GlobalState>(
+  global: T,
+  param: keyof NonNullable<GlobalState['localSettings']>,
+) {
+  return global.localSettings && global.localSettings[param];
+}
+
 function getGlobalWallpaperBackgrounds(themes: GlobalState['sharedState']['settings']['themes']) {
   return Object.values(themes).map((settings) => {
     if (settings?.background) return settings.background;

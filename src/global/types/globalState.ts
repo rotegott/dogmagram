@@ -498,6 +498,11 @@ export type GlobalState = {
     passkeys?: ApiPasskey[];
   };
 
+  localSettings?: {
+    showReactionsNotifications?: boolean;
+    // etc
+  };
+
   transcriptions: Record<string, ApiTranscription>;
   trustedBotIds: string[];
 

@@ -607,6 +607,7 @@
 "NotificationsForChannels" = "Notifications for channels";
 "PhoneOther" = "Other";
 "ContactJoined" = "Contact joined Telegram";
+"DPtweaksNotifyNewReactions" = "Notify new reactions";
 "P2PEverybody" = "Everybody";
 "P2PContacts" = "My Contacts";
 "P2PNobody" = "Nobody";

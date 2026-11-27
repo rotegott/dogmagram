@@ -136,6 +136,7 @@ import type { ClipboardTextFormat, MessageCopyRequest } from '../../types/messag
 import type { WebApp, WebAppMediaKind, WebAppOutboundEvent } from '../../types/webapp';
 import type { RegularLangFnParameters } from '../../util/localization';
 import type { DownloadableMedia } from '../helpers';
+import type { GlobalState } from './globalState';
 import type { SharedState } from './sharedState';
 import type { ReactionDeletionContext, TabState } from './tabState';
 
@@ -274,6 +275,8 @@ export interface ActionPayloads {
     isMuted?: boolean;
     shouldShowPreviews?: boolean;
   };
+
+  updateLocalSettings: NonNullable<GlobalState['localSettings']>;
 
   updateWebNotificationSettings: {
     shouldShowPushPreviewsWhenLocked?: boolean;

@@ -506,6 +506,7 @@ export interface LangPair {
   'NotificationsForChannels': undefined;
   'PhoneOther': undefined;
   'ContactJoined': undefined;
+  'DPtweaksNotifyNewReactions': undefined;
   'P2PEverybody': undefined;
   'P2PContacts': undefined;
   'P2PNobody': undefined;

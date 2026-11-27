@@ -344,6 +344,10 @@ export const INITIAL_GLOBAL_STATE: GlobalState = {
     accountDaysTtl: 365,
   },
 
+  localSettings: {
+    showReactionsNotifications: true,
+  },
+
   serviceNotifications: [],
   trustedBotIds: [],
 

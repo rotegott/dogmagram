@@ -33,6 +33,7 @@ type StateProps = {
   hasPasscode?: boolean;
   shouldShowPushPreviewsWhenLocked: boolean;
   notificationSoundVolume: number;
+  showReactionsNotifications?: boolean;
 };
 
 const SettingsNotifications = ({
@@ -46,6 +47,7 @@ const SettingsNotifications = ({
   hasPasscode,
   shouldShowPushPreviewsWhenLocked,
   notificationSoundVolume,
+  showReactionsNotifications,
 }: OwnProps & StateProps) => {
   const {
     loadNotificationSettings,
@@ -53,6 +55,7 @@ const SettingsNotifications = ({
     updateContactSignUpNotification,
     updateNotificationSettings,
     updateWebNotificationSettings,
+    updateLocalSettings,
   } = getActions();
   const lang = useLang();
 
@@ -132,6 +135,12 @@ const SettingsNotifications = ({
       isSilent: !e.target.checked,
     });
   }, [updateContactSignUpNotification]);
+
+  const handleReactionsNotificationChange = useCallback((e: React.ChangeEvent<HTMLInputElement>) => {
+    updateLocalSettings({
+      showReactionsNotifications: Boolean(e.target.checked),
+    });
+  }, [updateLocalSettings]);
 
   const handlePinnedMessagesNotificationChange = useCallback((e: React.ChangeEvent<HTMLInputElement>) => {
     setSettingOption({ shouldNotifyAboutPinnedMessages: e.target.checked });
@@ -251,14 +260,19 @@ const SettingsNotifications = ({
       <IslandTitle dir={lang.isRtl ? 'rtl' : undefined}>{lang('PhoneOther')}</IslandTitle>
       <Island>
         <Checkbox
-          label={lang('ContactJoined')}
-          checked={hasContactJoinedNotifications}
-          onChange={handleContactNotificationChange}
-        />
-        <Checkbox
           label={lang('PinnedMessagesNotifications')}
           checked={shouldNotifyAboutPinnedMessages}
           onChange={handlePinnedMessagesNotificationChange}
+        />
+        <Checkbox
+          label={lang('DPtweaksNotifyNewReactions')}
+          checked={showReactionsNotifications}
+          onChange={handleReactionsNotificationChange}
+        />
+        <Checkbox
+          label={lang('ContactJoined')}
+          checked={hasContactJoinedNotifications}
+          onChange={handleContactNotificationChange}
         />
       </Island>
     </div>
@@ -276,6 +290,7 @@ export default memo(withGlobal<OwnProps>(
       shouldShowPushPreviewsWhenLocked: global.settings.byKey.shouldShowPushPreviewsWhenLocked,
       notificationSoundVolume: global.settings.byKey.notificationSoundVolume,
       notifyDefaults: global.settings.notifyDefaults,
+      showReactionsNotifications: global.localSettings?.showReactionsNotifications,
     };
   },
 )(SettingsNotifications));
