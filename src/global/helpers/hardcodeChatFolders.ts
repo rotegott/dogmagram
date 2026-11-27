@@ -10,6 +10,8 @@ import { ALL_FOLDER_ID, HC_CHANNELS_FOLDER_ID, HC_CHATS_FOLDER_ID, HC_PRIVATE_FO
 export function hardcodeChatFolders(global: RequiredGlobalState) {
   const byId: Record<number, ApiChatFolder> = {};
 
+  const pinned = global.chats.orderedPinnedIds.active || [];
+
   const chatsIds: string[] = [];
   const channelsIds: string[] = [];
   const privateIds: string[] = [];
@@ -39,6 +41,7 @@ export function hardcodeChatFolders(global: RequiredGlobalState) {
     id: HC_PRIVATE_FOLDER_ID,
     title: { text: 'Private' },
     includedChatIds: privateIds,
+    pinnedChatIds: pinned.filter((id) => privateIds.includes(id)),
     excludedChatIds: [],
     hardcoded: true,
     emoticon: '👤',
@@ -48,6 +51,7 @@ export function hardcodeChatFolders(global: RequiredGlobalState) {
     id: HC_CHANNELS_FOLDER_ID,
     title: { text: 'Channels' },
     includedChatIds: channelsIds,
+    pinnedChatIds: pinned.filter((id) => channelsIds.includes(id)),
     excludedChatIds: [],
     hardcoded: true,
     emoticon: '📢',
@@ -57,6 +61,7 @@ export function hardcodeChatFolders(global: RequiredGlobalState) {
     id: HC_CHATS_FOLDER_ID,
     title: { text: 'Chats' },
     includedChatIds: chatsIds,
+    pinnedChatIds: pinned.filter((id) => chatsIds.includes(id)),
     excludedChatIds: [],
     hardcoded: true,
     emoticon: '👥',
