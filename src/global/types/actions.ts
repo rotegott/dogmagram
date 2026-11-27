@@ -441,6 +441,9 @@ export interface ActionPayloads {
     forceScrollProfileTab?: boolean;
     isOwnProfile?: boolean;
   } & WithTabId;
+  openPeerInfo: {
+    id: string | undefined;
+  } & WithTabId;
   openLinkedChat: { id: string } & WithTabId;
   loadMoreMembers: {
     chatId: string;

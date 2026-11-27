@@ -161,6 +161,10 @@ addActionHandler('openThreadWithInfo', (global, actions, payload): ActionReturnT
   actions.openThread({ ...rest, tabId });
 });
 
+addActionHandler('openPeerInfo', (global, actions, payload): ActionReturnType => {
+  //
+});
+
 function processChatInfoState<T extends GlobalState>({
   global,
   isSameMessageList,
