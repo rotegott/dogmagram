@@ -68,7 +68,7 @@ function buildManifest(id: string | undefined, isProductionApp: boolean, icons: 
     },
     theme_color: '#ffffff',
     background_color: '#ffffff',
-    display: 'fullscreen',
+    display: 'standalone',
   }, undefined, 2);
 }
 
