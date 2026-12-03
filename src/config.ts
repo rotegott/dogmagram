@@ -44,7 +44,7 @@ export const SESSION_LEGACY_USER_KEY = 'user_auth';
 export const SESSION_ACCOUNT_PREFIX = 'account';
 
 export const MULTIACCOUNT_MAX_SLOTS = 6;
-export const GLOBAL_STATE_CACHE_DISABLED = false;
+export const GLOBAL_STATE_CACHE_DISABLED = true;
 export const GLOBAL_STATE_CACHE_PREFIX = 'tt-global-state';
 export const SHARED_STATE_CACHE_KEY = 'tt-shared-state';
 export const GLOBAL_STATE_CACHE_USER_LIST_LIMIT = 500;
@@ -528,3 +528,51 @@ export const DEFAULT_RESALE_GIFTS_FILTER_OPTIONS: ResaleGiftsFilterOptions = {
 export const ACCOUNT_TTL_OPTIONS = [1, 3, 6, 12, 18, 24];
 
 export const SLOT_MACHINE_EMOJI = '🎰';
+
+export const CACHED_GLOBAL_KEYS = new Set([
+  'cacheVersion',
+  'appConfig',
+  'config',
+  'auth',
+  'attachMenu',
+  'currentUserId',
+  'contactList',
+  'topPeerCategories',
+  'recentEmojis',
+  'recentCustomEmojis',
+  'emojiGroups',
+  'serviceNotifications',
+  'attachmentSettings',
+  'mediaEditorSettings',
+  'leftColumnWidth',
+  'archiveSettings',
+  'mediaViewer',
+  'audioPlayer',
+  'shouldShowContextMenuHint',
+  'trustedBotIds',
+  'recentlyFoundChatIds',
+  'recentlyFoundSettingIds',
+  'peerColors',
+  'savedReactionTags',
+  'timezones',
+  'shareThemeBackdrops',
+  'availableEffectById',
+  'localSettings',
+  'lastIsChatInfoShown',
+  'stickers',
+  'customEmojis',
+  'users',
+  'chats',
+  'messages',
+  'messageWidgetStorage',
+  'settings',
+  'chatFolders',
+  'groupCalls',
+  'reactions',
+  'passcode',
+  'countryList',
+  'stories',
+  'peers',
+  'emojiKeywords',
+  'gifs',
+]);

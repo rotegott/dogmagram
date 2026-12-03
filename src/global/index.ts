@@ -1,9 +1,14 @@
+import equal from 'fast-deep-equal';
 import type { ActionOptions } from '../lib/teact/teactn';
 import { typify } from '../lib/teact/teactn';
 
 import type {
   ActionPayloads, GlobalState, RequiredActionPayloads, RequiredGlobalState,
 } from './types';
+
+import { CACHED_GLOBAL_KEYS } from '../config';
+import { CACHE_IDB_STORE } from '../util/browser/idb';
+import { ACCOUNT_SLOT, loadSlotSession } from '../util/multiaccount';
 
 const typed = typify<GlobalState, ActionPayloads & RequiredActionPayloads>();
 
@@ -45,7 +50,22 @@ type ActionHandlers = {
 };
 
 export const getGlobal = typed.getGlobal;
-export const setGlobal = typed.setGlobal;
+export const setGlobal = (state: GlobalState, options?: ActionOptions) => {
+  // cache proxy
+  const oldState = getGlobal();
+  CACHED_GLOBAL_KEYS.values().forEach(async (e: any) => {
+    const start = performance.now();
+    if (!equal(state[e], oldState[e])) {
+      const tempData = loadSlotSession(ACCOUNT_SLOT);
+      if (tempData && tempData.userId) {
+        const userId = tempData.userId;
+        await CACHE_IDB_STORE.set(`dgc_${userId}_${e}`, state[e]);
+      }
+    }
+    console.log('PERFORM', e, `${(performance.now() - start).toFixed(2)} мс`);
+  });
+  typed.setGlobal(state, options);
+};
 export const getActions = typed.getActions;
 export const getPromiseActions = typed.getPromiseActions;
 export const addActionHandler = typed.addActionHandler as <ActionName extends ProjectActionNames>(

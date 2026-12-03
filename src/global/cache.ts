@@ -18,6 +18,7 @@ import { ApiMessageEntityTypes, MAIN_THREAD_ID } from '../api/types';
 import {
   ALL_FOLDER_ID,
   ARCHIVED_FOLDER_ID,
+  CACHED_GLOBAL_KEYS,
   DEBUG,
   EPHEMERAL_MESSAGE_TTL_SECONDS,
   FOLDERS_POSITION_DEFAULT,
@@ -32,13 +33,13 @@ import {
   SAVED_FOLDER_ID,
   SHARED_STATE_CACHE_KEY,
 } from '../config';
-import { MAIN_IDB_STORE } from '../util/browser/idb';
+import { CACHE_IDB_STORE, MAIN_IDB_STORE } from '../util/browser/idb';
 import { isUserId } from '../util/entities/ids';
 import { getOrderedIds } from '../util/folderManager';
 import {
   compact, pick, pickTruthy, unique,
 } from '../util/iteratees';
-import { ACCOUNT_SLOT, getGlobalStateCacheKey, GLOBAL_STATE_CACHE_KEY } from '../util/multiaccount';
+import { ACCOUNT_SLOT, getGlobalStateCacheKey, GLOBAL_STATE_CACHE_KEY, loadSlotSession } from '../util/multiaccount';
 import { stringifyJsonWithBigInt } from '../util/numbers';
 import { getDek, writeGlobalsVaultForSlot } from '../util/passcode';
 import { onBeforeUnload, throttle } from '../util/schedulers';
@@ -190,6 +191,28 @@ export async function loadCache(initialState: GlobalState): Promise<GlobalState 
 
     return undefined;
   }
+}
+
+export async function loadPartedCache(initialState: GlobalState) {
+  const tempData = loadSlotSession(ACCOUNT_SLOT);
+  if (tempData && tempData.userId) {
+    const userId = tempData.userId;
+    for (const entry in initialState) {
+      if (CACHED_GLOBAL_KEYS.has(entry)) {
+        try {
+          const result = await CACHE_IDB_STORE.get(`dgc_${userId}_${entry}`);
+          if (result) {
+            (initialState as any)[entry] = result;
+          }
+        } catch (err) {
+          console.error(err);
+        }
+      } else {
+        console.warn('NOT CACHED', entry);
+      }
+    }
+  }
+  return initialState;
 }
 
 export function setupCaching() {
