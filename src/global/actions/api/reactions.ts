@@ -184,6 +184,7 @@ addActionHandler('sendDefaultReaction', (global, actions, payload): ActionReturn
   const {
     chatId, messageId, tabId = getCurrentTabId(),
   } = payload;
+  if (global.localSettings?.disableQuickReaction) return;
   const reaction = selectDefaultReaction(global, chatId);
   const message = selectChatMessage(global, chatId, messageId);
 

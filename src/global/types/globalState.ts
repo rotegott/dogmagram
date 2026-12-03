@@ -500,7 +500,7 @@ export type GlobalState = {
 
   localSettings?: {
     showReactionsNotifications?: boolean;
-    // etc
+    disableQuickReaction?: boolean;
   };
 
   transcriptions: Record<string, ApiTranscription>;

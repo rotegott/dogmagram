@@ -319,6 +319,7 @@ type StateProps = {
   reactionMessage?: ApiMessage;
   availableReactions?: ApiAvailableReaction[];
   defaultReaction?: ApiReaction;
+  disableQuickReaction?: boolean;
   activeEmojiInteractions?: ActiveEmojiInteraction[];
   hasUnreadReaction?: boolean;
   hasUnreadPollVote?: boolean;
@@ -446,6 +447,7 @@ const Message = ({
   reactionMessage,
   availableReactions,
   defaultReaction,
+  disableQuickReaction,
   activeEmojiInteractions,
   messageListType,
   isPinnedList,
@@ -1202,7 +1204,7 @@ const Message = ({
   }
 
   const renderQuickReactionButton = useCallback(() => {
-    if (!defaultReaction) return undefined;
+    if (disableQuickReaction || !defaultReaction) return undefined;
 
     return (
       <div
@@ -1224,7 +1226,7 @@ const Message = ({
     );
   }, [
     hasActiveReactions, availableReactions, defaultReaction, handleSendQuickReaction, isQuickReactionVisible,
-    observeIntersectionForPlaying,
+    observeIntersectionForPlaying, disableQuickReaction,
   ]);
 
   function renderReactionsAndMeta() {
@@ -2454,6 +2456,7 @@ export default memo(withGlobal<OwnProps>(
       webPage,
       summary,
       canSendStickers: allowedAttachmentOptions.canSendStickers,
+      disableQuickReaction: global.localSettings?.disableQuickReaction,
     };
   },
 )(Message));

@@ -42,6 +42,7 @@ type StateProps =
     customEmojiSetIds?: string[];
     stickerSetsById: Record<string, ApiStickerSet>;
     defaultReaction?: ApiReaction;
+    disableQuickReaction?: boolean;
     availableReactions?: ApiAvailableReaction[];
     canPlayAnimatedEmojis: boolean;
   };
@@ -56,6 +57,7 @@ const SettingsStickers = ({
   shouldUpdateStickerSetOrder,
   availableReactions,
   canPlayAnimatedEmojis,
+  disableQuickReaction,
   onReset,
 }: OwnProps & StateProps) => {
   const {
@@ -113,12 +115,14 @@ const SettingsStickers = ({
             narrow
             onClick={() => openSettingsScreen({ screen: SettingsScreens.QuickReaction })}
           >
-            <ReactionStaticEmoji
-              reaction={defaultReaction}
-              className="current-default-reaction"
-              size={DEFAULT_REACTION_SIZE}
-              availableReactions={availableReactions}
-            />
+            {!disableQuickReaction ? (
+              <ReactionStaticEmoji
+                reaction={defaultReaction}
+                className="current-default-reaction"
+                size={DEFAULT_REACTION_SIZE}
+                availableReactions={availableReactions}
+              />
+            ) : <></>}
             <div className="title">{lang('DoubleTapSetting')}</div>
           </ListItem>
         )}
@@ -176,6 +180,7 @@ export default memo(withGlobal<OwnProps>(
       customEmojiSetIds: global.customEmojis.added.setIds,
       stickerSetsById: global.stickers.setsById,
       defaultReaction: global.config?.defaultReaction,
+      disableQuickReaction: global.localSettings?.disableQuickReaction,
       availableReactions: global.reactions.availableReactions,
       canPlayAnimatedEmojis: selectCanPlayAnimatedEmojis(global),
     };
